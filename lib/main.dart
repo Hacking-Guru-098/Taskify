@@ -31,16 +31,9 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  void firebaseinit() async {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  }
-
   @override
   void initState() {
     super.initState();
-    firebaseinit();
   }
   // This widget is the root of your application.
 
@@ -55,7 +48,7 @@ class _MyAppState extends State<MyApp> {
       darkTheme: ThemeData(
           scaffoldBackgroundColor: Colors.black,
           textTheme: TextTheme(
-            bodyText1: TextStyle(color: Colors.white),
+            bodyLarge: TextStyle(color: Colors.white),
           )),
       theme: ThemeData(
         useMaterial3: true,
@@ -65,7 +58,7 @@ class _MyAppState extends State<MyApp> {
           backgroundColor: Colors.white,
         ),
         textTheme: const TextTheme(
-          bodyText1: TextStyle(color: Colors.black),
+          bodyLarge: TextStyle(color: Colors.black),
         ),
       ),
     );

@@ -42,6 +42,9 @@ class Database {
   }
 
   Stream<QuerySnapshot> getCreatedProjects() {
+    if (Auth.auth.currentUser == null) {
+      return const Stream.empty();
+    }
     return firestore
         .collection('Project')
         .where('projectCreatedBy', isEqualTo: Auth.auth.currentUser!.email)
@@ -84,18 +87,25 @@ class Database {
   }
 
   Stream<QuerySnapshot> getAllProjects() {
+    User? user = Auth.auth.currentUser;
+    if (user == null) {
+      return const Stream.empty();
+    }
     return firestore
         .collection('Project')
         .where(Filter.or(
-            Filter("email", arrayContains: Auth.auth!.currentUser!.email),
+            Filter("email", arrayContains: user.email),
             Filter('projectCreatedBy',
-                isEqualTo: Auth.auth!.currentUser!.email)))
+                isEqualTo: user.email)))
         .snapshots();
   }
 
   Stream<QuerySnapshot> getTasksAsPerStatus({required String taskStatus}) {
-    String currentUserEmail =
-        FirebaseAuth.instance.currentUser!.email.toString();
+    User? user = Auth.auth.currentUser;
+    if (user == null) {
+      return const Stream.empty();
+    }
+    String currentUserEmail = user.email.toString();
     print(taskStatus);
     return firestore
         .collectionGroup('projectTasks')
@@ -109,13 +119,19 @@ class Database {
 
   Future<bool> updateTaskStatus(
       {required String taskName, required String changeStatusTo}) async {
+    User? user = Auth.auth.currentUser;
+    if (user == null) {
+      return false;
+    }
     QuerySnapshot snap = await firestore
         .collectionGroup('projectTasks')
         .where('taskName', isEqualTo: taskName)
-        .where('Members', arrayContains: Auth.auth.currentUser!.email)
+        .where('Members', arrayContains: user.email)
         .get();
 
-    snap.docs[0].reference.update({'status': changeStatusTo});
+    if (snap.docs.isNotEmpty) {
+      snap.docs[0].reference.update({'status': changeStatusTo});
+    }
 
     print(snap.docs.length);
 
@@ -180,11 +196,13 @@ class Database {
   }
 
   Future<void> sendDeadlineReminder() async {
+    User? user = Auth.auth.currentUser;
+    if (user == null) return;
     DateTime today = DateTime.now();
 
     QuerySnapshot snap = await firestore
         .collectionGroup('projectTasks')
-        .where('Members', arrayContains: Auth.auth.currentUser!.email)
+        .where('Members', arrayContains: user.email)
         .where('status', isNotEqualTo: 'Completed')
         .where('deadlineDate',
             isEqualTo: "${today.day}/${today.month}/${today.year}")

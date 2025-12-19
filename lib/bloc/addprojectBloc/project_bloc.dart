@@ -19,7 +19,12 @@ class ProjectBloc extends Bloc<ProjectEvents, ProjectStates> {
           subject: event.projectName,
           projectName: event.projectName,
         );
-        event.memberEmail.add(Auth.auth.currentUser!.email!);
+        String? currentUserEmail = Auth.auth.currentUser?.email;
+        if (currentUserEmail == null) {
+          emit(ErrorState("User not authenticated"));
+          return;
+        }
+        event.memberEmail.add(currentUserEmail);
         bool added = await addProject().addWorkspace(
             email: event.memberEmail,
             projectDescription: event.projectDescription,

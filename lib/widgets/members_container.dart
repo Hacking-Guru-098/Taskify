@@ -48,8 +48,7 @@ class WorkSpaceMembers extends StatelessWidget {
                               isEqualTo: projectController.members[1])
                           .snapshots(),
                       builder: (context, snapshot) {
-                        if (snapshot.hasData) {
-                          print("members:${snapshot.data!.docs[0].data()}");
+                        if (snapshot.hasData && snapshot.data!.docs.isNotEmpty) {
                           return Container(
                             margin: EdgeInsets.only(
                               left: Get.width * 0.06,

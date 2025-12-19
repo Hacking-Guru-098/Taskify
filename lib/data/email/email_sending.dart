@@ -16,10 +16,10 @@ class SendEmail {
         'Content-Type': 'application/json',
       },
       body: json.encode({
-        'service_id': 'service_spwa2kr',
-        'template_id': 'template_jhguqe8',
-        'user_id': 'WZKKMeonvPWvFPHeX',
-        'accessToken': 'WtviwA5S2iCvdzvVrkecP',
+        'service_id': 'service_1sloclj',
+        'template_id': 'template_od5bevs',
+        'user_id': '38Mrlwoxp5zaYz7bZ',
+        'accessToken': 'avw9q3XvVacUlnZfBIu2h',
         'template_params': {
           'to_user': email,
           'subject': subject,

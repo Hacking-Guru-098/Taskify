@@ -163,4 +163,9 @@ class NotificationServices {
     });
   }
 
+  Future<void> sendFCM({required String projectName}) async {
+    // Placeholder for FCM V1 implementation.
+    // In a real scenario, this would use googleapis_auth and http to send a message to FCM.
+    print("Sending FCM for project: $projectName");
+  }
 }

@@ -39,12 +39,15 @@ class Notifications extends StatelessWidget {
           ),
           Expanded(
             child: StreamBuilder(
-                stream: FirebaseFirestore.instance
-                    .collection('Notifications')
-                    .where('receiveTo', isEqualTo: Auth.auth.currentUser!.uid)
-                    .orderBy('receiveDate', descending: true)
-                    .limit(5)
-                    .snapshots(),
+                stream: Auth.auth.currentUser != null
+                    ? FirebaseFirestore.instance
+                        .collection('Notifications')
+                        .where('receiveTo',
+                            isEqualTo: Auth.auth.currentUser!.uid)
+                        .orderBy('receiveDate', descending: true)
+                        .limit(5)
+                        .snapshots()
+                    : const Stream.empty(),
 
                 // project().getNotificationList(),
                 builder: (context, snapshot) {

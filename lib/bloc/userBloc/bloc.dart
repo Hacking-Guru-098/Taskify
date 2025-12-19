@@ -12,13 +12,17 @@ class LoginSignUpBloc extends Bloc<UserEvents, UserStates> {
 
     on<GoogleSigning>((event, emit) async {
       if (event.loading == true) {
-        emit(Userloading(event.loading));
-        UserCredential? user = await Auth.googleSignin();
-        if(user!=null)
-        {event.loading = false;
-        emit(Userloading(event.loading));}
+        emit(Userloading(true));
+        try {
+          UserCredential? user = await Auth.googleSignin();
+          emit(Userloading(false));
+          // Note: Navigation is handled by the BlocListener in the UI
+        } catch (e) {
+          print("Bloc error during Google Signing: $e");
+          emit(Userloading(false));
+        }
       } else {
-        emit(Userloading(event.loading));
+        emit(Userloading(false));
       }
     });
 

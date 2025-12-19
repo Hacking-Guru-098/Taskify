@@ -1,0 +1,21 @@
+Running Gradle task 'assembleRelease'...                        
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 4516 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+e: file:///C:/Users/hacki/OneDrive/Desktop/TaskManager/android/app/src/main/kotlin/com/example/taskmanager/MainActivity.kt:3:8 Unresolved reference 'io'.
+e: file:///C:/Users/hacki/OneDrive/Desktop/TaskManager/android/app/src/main/kotlin/com/example/taskmanager/MainActivity.kt:5:21 Unresolved reference 'FlutterActivity'.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 57s
+Running Gradle task 'assembleRelease'...                           58.2s
+Gradle task assembleRelease failed with exit code 1

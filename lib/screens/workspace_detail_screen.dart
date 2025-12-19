@@ -323,7 +323,7 @@ class WorkspaceDetail extends StatelessWidget {
                                                     align: TextAlign.center,
                                                   ),
                                                   text(
-                                                    title: snap['taskName'],
+                                                    title: snap.get('taskName')?.toString() ?? "No Name",
                                                     fontSize: width * 0.04,
                                                     fontWeight: AppFonts.medium,
                                                     color: AppColors.grey,
@@ -340,7 +340,7 @@ class WorkspaceDetail extends StatelessWidget {
                                                     align: TextAlign.center,
                                                   ),
                                                   text(
-                                                    title: snap['description'],
+                                                    title: snap.get('description')?.toString() ?? "No Description",
                                                     fontSize: width * 0.04,
                                                     fontWeight: AppFonts.medium,
                                                     color: AppColors.grey,
@@ -358,15 +358,14 @@ class WorkspaceDetail extends StatelessWidget {
                                                   ),
                                                   ListView.builder(
                                                     itemCount:
-                                                        snap['Members'].length,
+                                                        (snap.get('Members') as List?)?.length ?? 0,
                                                     shrinkWrap: true,
                                                     physics:
                                                         const NeverScrollableScrollPhysics(),
                                                     itemBuilder:
                                                         (context, index) {
                                                       return text(
-                                                        title: snap['Members']
-                                                                [index]
+                                                        title: (snap.get('Members') as List)[index]
                                                             .toString(),
                                                         fontSize: width * 0.04,
                                                         fontWeight:
@@ -388,7 +387,7 @@ class WorkspaceDetail extends StatelessWidget {
                                                   ),
                                                   text(
                                                     title:
-                                                        "${snap['deadlineDate']} | ${snap['deadlineTime']}",
+                                                        "${snap.get('deadlineDate') ?? 'No Date'} | ${snap.get('deadlineTime') ?? 'No Time'}",
                                                     fontSize: width * 0.04,
                                                     fontWeight: AppFonts.medium,
                                                     color: AppColors.grey,
@@ -507,7 +506,7 @@ class WorkspaceDetail extends StatelessWidget {
                                       },
                                       child: ListTile(
                                         title: text(
-                                          title: snap['taskName'],
+                                          title: snap.get('taskName')?.toString() ?? "No Name",
                                           fontSize: Get.width * 0.04,
                                           fontWeight: AppFonts.bold,
                                           color: AppColors.black,
@@ -515,7 +514,7 @@ class WorkspaceDetail extends StatelessWidget {
                                         ),
                                         subtitle: text(
                                           title:
-                                              "${snap['deadlineDate']}. ${snap['deadlineTime']}. ${projectController.projectName.value}",
+                                              "${snap.get('deadlineDate') ?? 'N/A'}. ${snap.get('deadlineTime') ?? 'N/A'}. ${projectController.projectName.value}",
                                           fontSize: Get.width * 0.03,
                                           fontWeight: AppFonts.normal,
                                           color: Colors.grey,

@@ -57,8 +57,8 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         elevation: 0.0,
         scrolledUnderElevation: 0.0,
-        title: text(
-          title: Auth.auth.currentUser!.displayName.toString(),
+          title: text(
+            title: Auth.auth.currentUser?.displayName?.toString() ?? "User",
           fontSize: Get.width * 0.06,
           fontWeight: AppFonts.bold,
           color: AppColors.black,
@@ -71,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: CircleAvatar(
             child: ClipOval(
                 child: CachedNetworkImage(
-                    imageUrl: Auth.auth.currentUser!.photoURL.toString())),
+                    imageUrl: Auth.auth.currentUser?.photoURL?.toString() ?? "")),
           ),
         ),
         actions: [
@@ -134,10 +134,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                   (index) {
                                     DocumentSnapshot snap =
                                         snapshot.data!.docs[index];
-                                    projectController.projectCreatedBy.value =
-                                        snap['projectCreatedBy'];
-                                    projectController.members
-                                        .addAll(snap['email']);
+                                    Map<String, dynamic>? data = snap.data() as Map<String, dynamic>?;
+                                    
+                                    if (data != null) {
+                                      projectController.projectCreatedBy.value =
+                                          data['projectCreatedBy']?.toString() ?? "";
+                                      var emails = data['email'];
+                                      if (emails is List) {
+                                        projectController.members.addAll(emails.cast<String>());
+                                      }
+                                    }
+                                    
                                     if (colorIndex1 == 3 || colorIndex2 == 3) {
                                       colorIndex1 = 0;
                                       colorIndex2 = 0;
@@ -247,10 +254,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                             });
                                       },
                                       child: WorkSpaceContainer(
-                                        projectId: snap['projectId'].toString(),
-                                        projectCreationDate: snap['createdOn'],
-                                        membersLength: snap['email'].length,
-                                        projectName: snap['projectName'],
+                                        projectId: (data?['projectId'] ?? "").toString(),
+                                        projectCreationDate: data?['createdOn']?.toString() ?? "N/A",
+                                        membersLength: (data?['email'] as List?)?.length ?? 0,
+                                        projectName: data?['projectName']?.toString() ?? "Untitled",
                                         all: false,
                                         color1:
                                             AppColors.workspaceGradientColor1[
@@ -447,7 +454,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     align: TextAlign.center,
                                                   ),
                                                   text(
-                                                    title: snap['taskName'],
+                                                    title: snap.get('taskName')?.toString() ?? "No Name",
                                                     fontSize: width * 0.04,
                                                     fontWeight: AppFonts.medium,
                                                     color: AppColors.grey,
@@ -464,7 +471,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     align: TextAlign.center,
                                                   ),
                                                   text(
-                                                    title: snap['description'],
+                                                    title: snap.get('description')?.toString() ?? "No Description",
                                                     fontSize: width * 0.04,
                                                     fontWeight: AppFonts.medium,
                                                     color: AppColors.grey,
@@ -482,15 +489,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   ),
                                                   ListView.builder(
                                                     itemCount:
-                                                        snap['Members'].length,
+                                                        (snap.get('Members') as List?)?.length ?? 0,
                                                     shrinkWrap: true,
                                                     physics:
                                                         const NeverScrollableScrollPhysics(),
                                                     itemBuilder:
                                                         (context, index) {
                                                       return text(
-                                                        title: snap['Members']
-                                                                [index]
+                                                        title: (snap.get('Members') as List)[index]
                                                             .toString(),
                                                         fontSize: width * 0.04,
                                                         fontWeight:
@@ -512,7 +518,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   ),
                                                   text(
                                                     title:
-                                                        "${snap['deadlineDate']} | ${snap['deadlineTime']}",
+                                                        "${snap.get('deadlineDate') ?? 'No Date'} | ${snap.get('deadlineTime') ?? 'No Time'}",
                                                     fontSize: width * 0.04,
                                                     fontWeight: AppFonts.medium,
                                                     color: AppColors.grey,
@@ -550,12 +556,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                         );
                                       },
                                       child: TaskTile(
-                                          taskName: snap['taskName'],
+                                          taskName: snap.get('taskName')?.toString() ?? "",
                                           id: snap.id,
-                                          taskStatus: snap['status'],
-                                          deadlineDate: snap['deadlineDate'],
-                                          projectName: snap['projectName'],
-                                          deadlineTime: snap['deadlineTime'],
+                                          taskStatus: snap.get('status')?.toString() ?? "",
+                                          deadlineDate: snap.get('deadlineDate')?.toString() ?? "",
+                                          projectName: snap.get('projectName')?.toString() ?? "",
+                                          deadlineTime: snap.get('deadlineTime')?.toString() ?? "",
                                           enableProgressButton:
                                               (state is activeState &&
                                                       state.index == 1)
