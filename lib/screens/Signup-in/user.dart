@@ -74,11 +74,16 @@ class User extends StatelessWidget {
                 BlocConsumer<LoginSignUpBloc, UserStates>(
                   listener: (context, state) {
                     if (state is Userloading && state.loading == false) {
-                      if (Auth.auth.currentUser != null) {
-                         Get.toNamed(AppRoutes.main);
-                      } else {
-                         Utils.showtoast('Login failed. Please check your connection or permissions.');
-                      }
+                      // Check auth state with a small delay to ensure it's updated
+                      Future.delayed(const Duration(milliseconds: 200), () {
+                        if (Auth.auth.currentUser != null) {
+                          print("Navigating to main screen...");
+                          Get.offAllNamed(AppRoutes.main); // Use offAllNamed to replace the current route
+                        } else {
+                          print("Auth.currentUser is null, login failed");
+                          Utils.showtoast('Login failed. Please check your connection or permissions.');
+                        }
+                      });
                     } else if (state is Userloading && state.loading == true) {
                       Utils.showtoast('Signing in');
                     }

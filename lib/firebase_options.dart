@@ -44,21 +44,21 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDureL9JZsjD82mNguOcivRFmvNF14nKN8',
-    appId: '1:326434808011:web:7e0bce7e048fe65c107b4e',
-    messagingSenderId: '326434808011',
-    projectId: 'taskmanager-6d7c9',
-    authDomain: 'taskmanager-6d7c9.firebaseapp.com',
-    storageBucket: 'taskmanager-6d7c9.appspot.com',
-    measurementId: 'G-GSG1VQFYXP',
+    apiKey: 'AIzaSyBax2YTVySp3ZommA6vwhpfBhgKKkR9oHc',
+    appId: '1:276325109828:web:6400e2e25e691d3334ec11',
+    messagingSenderId: '276325109828',
+    projectId: 'taskify-5bf7b',
+    authDomain: 'taskify-5bf7b.firebaseapp.com',
+    storageBucket: 'taskify-5bf7b.firebasestorage.app',
+    measurementId: 'G-B49PZJ7JK6',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBRLJujnncIucOOqZtPW7wsN2QAtkf6nYo',
-    appId: '1:326434808011:android:f3c8685d68708d02107b4e',
-    messagingSenderId: '326434808011',
-    projectId: 'taskmanager-6d7c9',
-    storageBucket: 'taskmanager-6d7c9.appspot.com',
+    apiKey: 'AIzaSyC_XIGO8R0Cwbuj6AXCvlyp7eX5EsY9hgI',
+    appId: '1:276325109828:android:1ac88acf1572047c34ec11',
+    messagingSenderId: '276325109828',
+    projectId: 'taskify-5bf7b',
+    storageBucket: 'taskify-5bf7b.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(

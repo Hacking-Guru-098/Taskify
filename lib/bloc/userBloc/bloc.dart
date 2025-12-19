@@ -15,7 +15,15 @@ class LoginSignUpBloc extends Bloc<UserEvents, UserStates> {
         emit(Userloading(true));
         try {
           UserCredential? user = await Auth.googleSignin();
-          emit(Userloading(false));
+          if (user != null && user.user != null) {
+            print("Sign-in completed successfully, user: ${user.user!.email}");
+            // Small delay to ensure auth state is updated
+            await Future.delayed(const Duration(milliseconds: 100));
+            emit(Userloading(false));
+          } else {
+            print("Sign-in returned null user");
+            emit(Userloading(false));
+          }
           // Note: Navigation is handled by the BlocListener in the UI
         } catch (e) {
           print("Bloc error during Google Signing: $e");

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "276325109828",
+    "project_id": "taskify-5bf7b",
+    "storage_bucket": "taskify-5bf7b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276325109828:android:1ac88acf1572047c34ec11",
+        "android_client_info": {
+          "package_name": "com.example.taskmanager"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "276325109828-4pgu38brt5ah7jkr9u347udsevr8rqcc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.taskmanager",
+            "certificate_hash": "f124a4df961e7494633c682cb5063e13fbe28f69"
+          }
+        },
+        {
+          "client_id": "276325109828-q66kvmpn3bsa7n8blfsdp0hiropice3n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_XIGO8R0Cwbuj6AXCvlyp7eX5EsY9hgI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "276325109828-q66kvmpn3bsa7n8blfsdp0hiropice3n.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

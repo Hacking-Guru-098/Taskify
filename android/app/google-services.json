@@ -1,49 +1,42 @@
 {
   "project_info": {
-    "project_number": "326434808011",
-    "project_id": "taskmanager-6d7c9",
-    "storage_bucket": "taskmanager-6d7c9.appspot.com"
+    "project_number": "276325109828",
+    "project_id": "taskify-5bf7b",
+    "storage_bucket": "taskify-5bf7b.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:326434808011:android:f3c8685d68708d02107b4e",
+        "mobilesdk_app_id": "1:276325109828:android:1ac88acf1572047c34ec11",
         "android_client_info": {
           "package_name": "com.example.taskmanager"
         }
       },
       "oauth_client": [
         {
-          "client_id": "326434808011-qbgje8qov6g11aj5mgjm9kvekfdire7c.apps.googleusercontent.com",
+          "client_id": "276325109828-4pgu38brt5ah7jkr9u347udsevr8rqcc.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.taskmanager",
-            "certificate_hash": "975824ea990eef59dcc871c7775f089b89b02a87"
+            "certificate_hash": "f124a4df961e7494633c682cb5063e13fbe28f69"
           }
         },
         {
-          "client_id": "326434808011-dueuupjk89ebi3ftbu9h4ebpemi4qpsh.apps.googleusercontent.com",
+          "client_id": "276325109828-q66kvmpn3bsa7n8blfsdp0hiropice3n.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBRLJujnncIucOOqZtPW7wsN2QAtkf6nYo"
+          "current_key": "AIzaSyC_XIGO8R0Cwbuj6AXCvlyp7eX5EsY9hgI"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "326434808011-dueuupjk89ebi3ftbu9h4ebpemi4qpsh.apps.googleusercontent.com",
+              "client_id": "276325109828-q66kvmpn3bsa7n8blfsdp0hiropice3n.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "326434808011-i7skvdjmmk1up67ko5nk368hkvj6hvl8.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.taskmanager.RunnerTests"
-              }
             }
           ]
         }
@@ -52,3 +45,5 @@
   ],
   "configuration_version": "1"
 }
+
+
