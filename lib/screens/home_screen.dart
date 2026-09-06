@@ -351,32 +351,63 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: BlocBuilder<homePageTabBarBloc, tabBarStates>(
                 builder: (context, state) {
-                  return StreamBuilder(
-                      stream: (state is activeState && state.index == 0)
-                          ? project().getTasksAsPerStatus(taskStatus: 'none')
+                  final selectedStatus =
+                      (state is activeState && state.index == 0)
+                          ? 'none'
                           : (state is activeState && state.index == 1)
-                              ? project()
-                                  .getTasksAsPerStatus(taskStatus: 'inProgress')
-                              : project()
-                                  .getTasksAsPerStatus(taskStatus: 'Completed'),
+                              ? 'inProgress'
+                              : 'Completed';
+
+                  return StreamBuilder(
+                      stream: project()
+                          .getTasksAsPerStatus(taskStatus: selectedStatus),
                       builder: (context, snapshot) {
-                        if (!snapshot.hasData) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
                           return const Center(
                             child: CircularProgressIndicator(),
                           );
-                        } else {
-                          return snapshot.data!.docs.isNotEmpty &&
-                                  snapshot.connectionState ==
-                                      ConnectionState.active
-                              ? AnimatedList(
+                        }
+
+                        if (!snapshot.hasData) {
+                          return Center(
+                            child: text(
+                              title: 'No Task to display',
+                              align: TextAlign.center,
+                              color: AppColors.black,
+                              fontSize: Get.width * 0.05,
+                              fontWeight: AppFonts.semiBold,
+                            ),
+                          );
+                        }
+
+                        final allDocs = snapshot.data!.docs;
+                        final filteredDocs = allDocs
+                            .where((doc) =>
+                                (doc.data() as Map<String, dynamic>)['status'] ==
+                                selectedStatus)
+                            .toList();
+
+                        if (filteredDocs.isEmpty) {
+                          return Center(
+                            child: text(
+                              title: 'No Task to display',
+                              align: TextAlign.center,
+                              color: AppColors.black,
+                              fontSize: Get.width * 0.05,
+                              fontWeight: AppFonts.semiBold,
+                            ),
+                          );
+                        }
+
+                        return AnimatedList(
                                   key: listKey,
                                   scrollDirection: Axis.vertical,
                                   shrinkWrap: true,
                                   physics: const BouncingScrollPhysics(),
-                                  initialItemCount: snapshot.data!.docs.length,
+                                  initialItemCount: filteredDocs.length,
                                   itemBuilder: (context, index, animation) {
-                                    DocumentSnapshot snap =
-                                        snapshot.data!.docs[index];
+                                  DocumentSnapshot snap = filteredDocs[index];
 
                                     return InkWell(
                                       onTap: () {
@@ -530,24 +561,111 @@ class _HomeScreenState extends State<HomeScreen> {
                                                         EdgeInsets.symmetric(
                                                       vertical: height * 0.02,
                                                     ),
-                                                    child: ElevatedButton(
-                                                      style: ElevatedButton
-                                                          .styleFrom(
-                                                        backgroundColor: AppColors
-                                                            .workspaceGradientColor1[1],
-                                                      ),
-                                                      onPressed: () {
-                                                        Get.back();
-                                                      },
-                                                      child: text(
-                                                        title: "Close",
-                                                        fontSize: width * 0.04,
-                                                        fontWeight:
-                                                            AppFonts.bold,
-                                                        color: AppColors.white,
-                                                        align: TextAlign.center,
-                                                      ),
-                                                    ),
+                                                    child: snap
+                                                                .get('status')
+                                                                ?.toString() ==
+                                                            'Completed'
+                                                        ? ElevatedButton(
+                                                            style: ElevatedButton
+                                                                .styleFrom(
+                                                              backgroundColor:
+                                                                  AppColors
+                                                                      .workspaceGradientColor1[1],
+                                                            ),
+                                                            onPressed: () {
+                                                              Get.back();
+                                                            },
+                                                            child: text(
+                                                              title: "Close",
+                                                              fontSize:
+                                                                  width * 0.04,
+                                                              fontWeight:
+                                                                  AppFonts
+                                                                      .bold,
+                                                              color: AppColors
+                                                                  .white,
+                                                              align:
+                                                                  TextAlign
+                                                                      .center,
+                                                            ),
+                                                          )
+                                                        : Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceEvenly,
+                                                            children: [
+                                                              Expanded(
+                                                                child:
+                                                                    ElevatedButton(
+                                                                  style: ElevatedButton
+                                                                      .styleFrom(
+                                                                    backgroundColor:
+                                                                        AppColors.workspaceGradientColor1[
+                                                                            0],
+                                                                  ),
+                                                                  onPressed:
+                                                                      () async {
+                                                                    await snap
+                                                                        .reference
+                                                                        .update({
+                                                                      'status':
+                                                                          'Completed'
+                                                                    });
+                                                                    Utils.showtoast(
+                                                                        "Task marked as completed");
+                                                                    Get.back();
+                                                                  },
+                                                                  child: text(
+                                                                    title:
+                                                                        "Mark as Done",
+                                                                    fontSize:
+                                                                        width *
+                                                                            0.04,
+                                                                    fontWeight:
+                                                                        AppFonts
+                                                                            .bold,
+                                                                    color: AppColors
+                                                                        .white,
+                                                                    align: TextAlign
+                                                                        .center,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                width:
+                                                                    width * 0.04,
+                                                              ),
+                                                              Expanded(
+                                                                child:
+                                                                    ElevatedButton(
+                                                                  style: ElevatedButton
+                                                                      .styleFrom(
+                                                                    backgroundColor:
+                                                                        AppColors.workspaceGradientColor1[
+                                                                            1],
+                                                                  ),
+                                                                  onPressed:
+                                                                      () {
+                                                                    Get.back();
+                                                                  },
+                                                                  child: text(
+                                                                    title:
+                                                                        "Close",
+                                                                    fontSize:
+                                                                        width *
+                                                                            0.04,
+                                                                    fontWeight:
+                                                                        AppFonts
+                                                                            .bold,
+                                                                    color: AppColors
+                                                                        .white,
+                                                                    align: TextAlign
+                                                                        .center,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
                                                   ),
                                                 ],
                                               ),
@@ -605,18 +723,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                           animation: animation),
                                     );
                                   },
-                                )
-                              : Center(
-                                  child: text(
-                                    title: 'No Task to display',
-                                    align: TextAlign.center,
-                                    color: AppColors.black,
-                                    fontSize: Get.width * 0.05,
-                                    fontWeight: AppFonts.semiBold,
-                                  ),
                                 );
-                        }
-                      });
+                        });
                   // : SizedBox();
                 },
               ),

@@ -4,8 +4,6 @@ import 'package:get/get.dart';
 import 'package:taskmanager/constants/colors.dart';
 import 'package:taskmanager/constants/fonts.dart';
 import 'package:taskmanager/data/Authentications/google_signin.dart';
-import 'package:taskmanager/data/databse/database_functions.dart';
-import 'package:taskmanager/injection/database.dart';
 import 'package:taskmanager/widgets/text.dart';
 import 'package:taskmanager/widgets/workspace/header.dart';
 
@@ -14,7 +12,6 @@ class Notifications extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var project = locator<Database>;
     return header(
       child: Column(
         children: [
@@ -48,69 +45,70 @@ class Notifications extends StatelessWidget {
                         .limit(5)
                         .snapshots()
                     : const Stream.empty(),
-
-                // project().getNotificationList(),
                 builder: (context, snapshot) {
-                  if (!snapshot.hasData) {
+                  if (snapshot.connectionState ==
+                      ConnectionState.waiting) {
                     return const Center(
                       child: CircularProgressIndicator(),
                     );
-                  } else {
-                    return snapshot.data!.docs.isNotEmpty &&
-                            snapshot.connectionState == ConnectionState.active
-                        ? ListView.builder(
-                            itemCount: snapshot.data!.docs.length,
-                            itemBuilder: (context, index) {
-                              DocumentSnapshot doc = snapshot.data!.docs[index];
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  text(
-                                      title: doc['receiveDate'],
-                                      fontSize: Get.width * 0.04,
-                                      fontWeight: AppFonts.semiBold,
-                                      color: AppColors.grey,
-                                      align: TextAlign.start),
-                                  Container(
-                                    margin: EdgeInsets.symmetric(
-                                      vertical: Get.height * 0.01,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          width: 1, color: Colors.grey),
-                                      borderRadius: BorderRadius.circular(
-                                        10.0,
-                                      ),
-                                    ),
-                                    child: ListTile(
-                                      title: text(
-                                          title: doc['title'],
-                                          fontSize: Get.width * 0.04,
-                                          fontWeight: AppFonts.semiBold,
-                                          color: AppColors.black,
-                                          align: TextAlign.start),
-                                      subtitle: text(
-                                          title: doc['body'],
-                                          fontSize: Get.width * 0.03,
-                                          fontWeight: AppFonts.semiBold,
-                                          color: AppColors.grey,
-                                          align: TextAlign.start),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                          )
-                        : Center(
-                            child: text(
-                              title: 'No Notification to display',
-                              align: TextAlign.center,
-                              color: AppColors.grey,
-                              fontSize: Get.width * 0.045,
-                              fontWeight: AppFonts.semiBold,
-                            ),
-                          );
                   }
+
+                  if (!snapshot.hasData ||
+                      snapshot.data!.docs.isEmpty) {
+                    return Center(
+                      child: text(
+                        title: 'No Notification to display',
+                        align: TextAlign.center,
+                        color: AppColors.grey,
+                        fontSize: Get.width * 0.045,
+                        fontWeight: AppFonts.semiBold,
+                      ),
+                    );
+                  }
+
+                  return ListView.builder(
+                    itemCount: snapshot.data!.docs.length,
+                    itemBuilder: (context, index) {
+                      DocumentSnapshot doc = snapshot.data!.docs[index];
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          text(
+                              title: doc['receiveDate'],
+                              fontSize: Get.width * 0.04,
+                              fontWeight: AppFonts.semiBold,
+                              color: AppColors.grey,
+                              align: TextAlign.start),
+                          Container(
+                            margin: EdgeInsets.symmetric(
+                              vertical: Get.height * 0.01,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  width: 1, color: Colors.grey),
+                              borderRadius: BorderRadius.circular(
+                                10.0,
+                              ),
+                            ),
+                            child: ListTile(
+                              title: text(
+                                  title: doc['title'],
+                                  fontSize: Get.width * 0.04,
+                                  fontWeight: AppFonts.semiBold,
+                                  color: AppColors.black,
+                                  align: TextAlign.start),
+                              subtitle: text(
+                                  title: doc['body'],
+                                  fontSize: Get.width * 0.03,
+                                  fontWeight: AppFonts.semiBold,
+                                  color: AppColors.grey,
+                                  align: TextAlign.start),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
                 }),
           ),
         ],

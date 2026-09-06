@@ -24,21 +24,32 @@ class Database {
       required String projectDescription,
       required List<String> email,
       required String creationDate}) async {
-    int projectId = generateProjectNo();
+    try {
+      if (Auth.auth.currentUser == null) {
+        print('addWorkspace error: no authenticated user');
+        return false;
+      }
 
-    await firestore.collection('Project').doc(projectId.toString()).set(
-      {
-        "projectId": projectId,
-        "projectName": projectName,
-        "projectDescription": projectDescription,
-        "email": email,
-        "projectCreatedBy": Auth.auth.currentUser!.email,
-        "createdOn": creationDate
-      },
-      SetOptions(merge: true),
-    );
+      int projectId = generateProjectNo();
 
-    return true;
+      await firestore.collection('Project').doc(projectId.toString()).set(
+        {
+          "projectId": projectId,
+          "projectName": projectName,
+          "projectDescription": projectDescription,
+          "email": email,
+          "projectCreatedBy": Auth.auth.currentUser!.email,
+          "createdOn": creationDate
+        },
+        SetOptions(merge: true),
+      );
+
+      print('addWorkspace success: projectId=$projectId');
+      return true;
+    } catch (e) {
+      print('addWorkspace Firestore error: $e');
+      return false;
+    }
   }
 
   Stream<QuerySnapshot> getCreatedProjects() {
@@ -58,32 +69,57 @@ class Database {
     required String time,
     required List<String> members,
   }) async {
-    await firestore
-        .collection('Tasks')
-        .doc(projectController.projectId.string)
-        .set({
-      'projectId': projectController.projectId.string,
-    });
+    try {
+      if (projectController.projectId.string.isEmpty) {
+        print('addTaskToProject error: projectId is empty');
+        return false;
+      }
+      User? user = Auth.auth.currentUser;
 
-    await firestore
-        .collection('Tasks')
-        .doc(projectController.projectId.string)
-        .collection('projectTasks')
-        .doc()
-        .set(
-      {
-        'taskName': task,
-        'description': description,
-        'deadlineDate': date,
-        'deadlineTime': time,
-        'Members': members,
-        'projectName': projectController.projectName.string,
-        'status': 'none',
-      },
-      SetOptions(merge: true),
-    );
+      // Ensure the current user is always included in the task members list
+      final List<String> taskMembers = [...members];
+      if (user?.email != null &&
+          !taskMembers.contains(user!.email!.toString())) {
+        taskMembers.add(user.email!.toString());
+      }
 
-    return true;
+      await firestore
+          .collection('Tasks')
+          .doc(projectController.projectId.string)
+          .set({
+        'projectId': projectController.projectId.string,
+      });
+
+      await firestore
+          .collection('Tasks')
+          .doc(projectController.projectId.string)
+          .collection('projectTasks')
+          .doc()
+          .set(
+        {
+          'taskName': task,
+          'description': description,
+          'deadlineDate': date,
+          'deadlineTime': time,
+          'Members': taskMembers,
+          'projectName': projectController.projectName.string,
+          'status': 'none',
+        },
+        SetOptions(merge: true),
+      );
+
+      // Save a simple "new task" notification for the current user
+      await saveNotifications(
+        title: 'New task added',
+        body: 'Task "$task" has been created in ${projectController.projectName.string}.',
+      );
+
+      print('addTaskToProject success for projectId=${projectController.projectId.string}');
+      return true;
+    } catch (e) {
+      print('addTaskToProject Firestore error: $e');
+      return false;
+    }
   }
 
   Stream<QuerySnapshot> getAllProjects() {
@@ -101,19 +137,19 @@ class Database {
   }
 
   Stream<QuerySnapshot> getTasksAsPerStatus({required String taskStatus}) {
+    // taskStatus is used on the UI side for client-side filtering.
     User? user = Auth.auth.currentUser;
     if (user == null) {
       return const Stream.empty();
     }
     String currentUserEmail = user.email.toString();
-    print(taskStatus);
+
     return firestore
         .collectionGroup('projectTasks')
         .where(
           'Members',
           arrayContains: currentUserEmail,
         )
-        .where('status', isEqualTo: taskStatus)
         .snapshots();
   }
 

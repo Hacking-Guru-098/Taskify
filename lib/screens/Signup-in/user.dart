@@ -54,7 +54,7 @@ class User extends StatelessWidget {
                     ),
                     children: [
                       const TextSpan(
-                          text: 'WorkSync',
+                          text: 'Taskify',
                           style: TextStyle(
                             fontWeight: AppFonts.bold,
                           )),
@@ -78,10 +78,12 @@ class User extends StatelessWidget {
                       Future.delayed(const Duration(milliseconds: 200), () {
                         if (Auth.auth.currentUser != null) {
                           print("Navigating to main screen...");
-                          Get.offAllNamed(AppRoutes.main); // Use offAllNamed to replace the current route
+                          Get.offAllNamed(AppRoutes
+                              .main); // Use offAllNamed to replace the current route
                         } else {
                           print("Auth.currentUser is null, login failed");
-                          Utils.showtoast('Login failed. Please check your connection or permissions.');
+                          Utils.showtoast(
+                              'Login failed. Please check your connection or permissions.');
                         }
                       });
                     } else if (state is Userloading && state.loading == true) {

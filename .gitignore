@@ -41,3 +41,26 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.coverage
+
+# Environment files
+.env
+.env.*
+*.env
+
+# IDE / AI tool files
+.qoder/
+
+# Logs and temporary files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+

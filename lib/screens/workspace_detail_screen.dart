@@ -399,24 +399,120 @@ class WorkspaceDetail extends StatelessWidget {
                                                         EdgeInsets.symmetric(
                                                       vertical: height * 0.02,
                                                     ),
-                                                    child: ElevatedButton(
-                                                      style: ElevatedButton
-                                                          .styleFrom(
-                                                        backgroundColor: AppColors
-                                                            .workspaceGradientColor1[1],
-                                                      ),
-                                                      onPressed: () {
-                                                        Get.back();
-                                                      },
-                                                      child: text(
-                                                        title: "Close",
-                                                        fontSize: width * 0.04,
-                                                        fontWeight:
-                                                            AppFonts.bold,
-                                                        color: AppColors.white,
-                                                        align: TextAlign.center,
-                                                      ),
-                                                    ),
+                                                    child: snap
+                                                                .get('status')
+                                                                ?.toString() ==
+                                                            'Completed'
+                                                        ? ElevatedButton(
+                                                            style: ElevatedButton
+                                                                .styleFrom(
+                                                              backgroundColor:
+                                                                  AppColors
+                                                                      .workspaceGradientColor1[1],
+                                                            ),
+                                                            onPressed: () {
+                                                              Get.back();
+                                                            },
+                                                            child: text(
+                                                              title: "Close",
+                                                              fontSize:
+                                                                  width * 0.04,
+                                                              fontWeight:
+                                                                  AppFonts
+                                                                      .bold,
+                                                              color: AppColors
+                                                                  .white,
+                                                              align:
+                                                                  TextAlign
+                                                                      .center,
+                                                            ),
+                                                          )
+                                                        : Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceEvenly,
+                                                            children: [
+                                                              Expanded(
+                                                                child:
+                                                                    ElevatedButton(
+                                                                  style: ElevatedButton
+                                                                      .styleFrom(
+                                                                    backgroundColor:
+                                                                        AppColors.workspaceGradientColor1[
+                                                                            0],
+                                                                  ),
+                                                                  onPressed:
+                                                                      () async {
+                                                                    await FirebaseFirestore
+                                                                        .instance
+                                                                        .collection(
+                                                                            'Tasks')
+                                                                        .doc(projectController
+                                                                            .projectId
+                                                                            .string)
+                                                                        .collection(
+                                                                            'projectTasks')
+                                                                        .doc(snap
+                                                                            .id)
+                                                                        .update({
+                                                                      'status':
+                                                                          'Completed'
+                                                                    });
+                                                                    Utils.showtoast(
+                                                                        "Task marked as completed");
+                                                                    Get.back();
+                                                                  },
+                                                                  child: text(
+                                                                    title:
+                                                                        "Mark as Done",
+                                                                    fontSize:
+                                                                        width *
+                                                                            0.04,
+                                                                    fontWeight:
+                                                                        AppFonts
+                                                                            .bold,
+                                                                    color: AppColors
+                                                                        .white,
+                                                                    align: TextAlign
+                                                                        .center,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                width:
+                                                                    width * 0.04,
+                                                              ),
+                                                              Expanded(
+                                                                child:
+                                                                    ElevatedButton(
+                                                                  style: ElevatedButton
+                                                                      .styleFrom(
+                                                                    backgroundColor:
+                                                                        AppColors.workspaceGradientColor1[
+                                                                            1],
+                                                                  ),
+                                                                  onPressed:
+                                                                      () {
+                                                                    Get.back();
+                                                                  },
+                                                                  child: text(
+                                                                    title:
+                                                                        "Close",
+                                                                    fontSize:
+                                                                        width *
+                                                                            0.04,
+                                                                    fontWeight:
+                                                                        AppFonts
+                                                                            .bold,
+                                                                    color: AppColors
+                                                                        .white,
+                                                                    align: TextAlign
+                                                                        .center,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
                                                   ),
                                                 ],
                                               ),
